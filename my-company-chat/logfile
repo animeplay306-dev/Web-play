@@ -1,0 +1,68 @@
+2026-03-02 02:39:43.235 +03 [12761] LOG:  starting PostgreSQL 18.2 on aarch64-unknown-linux-android, compiled by Android (13989888, +pgo, +bolt, +lto, +mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349), 64-bit
+2026-03-02 02:39:43.237 +03 [12761] LOG:  listening on IPv4 address "127.0.0.1", port 5432
+2026-03-02 02:39:43.238 +03 [12761] LOG:  listening on Unix socket "/data/data/com.termux/files/usr/tmp/.s.PGSQL.5432"
+2026-03-02 02:39:43.270 +03 [12769] LOG:  database system was shut down at 2026-03-02 02:39:41 +03
+2026-03-02 02:39:43.294 +03 [12761] LOG:  database system is ready to accept connections
+2026-03-02 02:41:21.354 +03 [13337] ERROR:  syntax error at or near "123456" at character 1
+2026-03-02 02:41:21.354 +03 [13337] STATEMENT:  123456
+	CREATE TABLE users (
+	    id SERIAL PRIMARY KEY,
+	    username VARCHAR(100) UNIQUE NOT NULL,
+	    email VARCHAR(150) UNIQUE,
+	    password VARCHAR(255) NOT NULL,
+	    role VARCHAR(50) DEFAULT 'user',
+	    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+	);
+2026-03-02 02:41:43.557 +03 [13337] ERROR:  permission denied for schema public at character 14
+2026-03-02 02:41:43.557 +03 [13337] STATEMENT:  CREATE TABLE users (
+	    id SERIAL PRIMARY KEY,
+	    username VARCHAR(100) UNIQUE NOT NULL,
+	    email VARCHAR(150) UNIQUE,
+	    password VARCHAR(255) NOT NULL,
+	    role VARCHAR(50) DEFAULT 'user',
+	    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+	);
+2026-03-02 02:42:17.481 +03 [13946] FATAL:  role "postgres" does not exist
+2026-03-02 02:43:20.816 +03 [14123] WARNING:  no privileges were granted for "public"
+2026-03-02 02:43:27.303 +03 [14123] ERROR:  permission denied for schema public at character 14
+2026-03-02 02:43:27.303 +03 [14123] STATEMENT:  CREATE TABLE users (
+	    id SERIAL PRIMARY KEY,
+	    username VARCHAR(100) UNIQUE NOT NULL,
+	    email VARCHAR(150) UNIQUE,
+	    password VARCHAR(255) NOT NULL,
+	    role VARCHAR(50) DEFAULT 'user',
+	    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+	);
+2026-03-02 02:43:27.309 +03 [14123] ERROR:  permission denied for schema public at character 14
+2026-03-02 02:43:27.309 +03 [14123] STATEMENT:  CREATE TABLE rooms (
+	    id SERIAL PRIMARY KEY,
+	    name VARCHAR(150) NOT NULL,
+	    created_by INTEGER REFERENCES users(id),
+	    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+	);
+2026-03-02 02:43:28.100 +03 [14123] ERROR:  permission denied for schema public at character 14
+2026-03-02 02:43:28.100 +03 [14123] STATEMENT:  CREATE TABLE messages (
+	    id SERIAL PRIMARY KEY,
+	    room_id INTEGER REFERENCES rooms(id) ON DELETE CASCADE,
+	    user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+	    message TEXT NOT NULL,
+	    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+	);
+2026-03-02 02:44:43.299 +03 [12767] LOG:  checkpoint starting: time
+2026-03-02 02:46:23.467 +03 [12767] LOG:  checkpoint complete: wrote 992 buffers (6.1%), wrote 3 SLRU buffers; 1 WAL file(s) added, 0 removed, 0 recycled; write=99.875 s, sync=0.071 s, total=100.168 s; sync files=339, longest=0.004 s, average=0.001 s; distance=4668 kB, estimate=4668 kB; lsn=0/1C40828, redo lsn=0/1BF2CD8
+2026-03-02 02:47:58.441 +03 [15309] ERROR:  relation "system_logs" already exists
+2026-03-02 02:47:58.441 +03 [15309] STATEMENT:  CREATE TABLE system_logs (
+	    id SERIAL PRIMARY KEY,
+	    event_type VARCHAR(100),
+	    description TEXT,
+	    user_id INTEGER,
+	    old_value TEXT,
+	    new_value TEXT,
+	    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+	);
+2026-03-02 02:49:43.568 +03 [12767] LOG:  checkpoint starting: time
+2026-03-02 02:49:54.508 +03 [12767] LOG:  checkpoint complete: wrote 107 buffers (0.7%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=10.816 s, sync=0.020 s, total=10.940 s; sync files=87, longest=0.002 s, average=0.001 s; distance=719 kB, estimate=4273 kB; lsn=0/1CA6D08, redo lsn=0/1CA6C78
+2026-03-02 02:49:58.158 +03 [17438] FATAL:  lock file "postmaster.pid" already exists
+2026-03-02 02:49:58.158 +03 [17438] HINT:  Is another postmaster (PID 12761) running in data directory "/data/data/com.termux/files/home/pgdata"?
+2026-03-02 02:54:43.591 +03 [12767] LOG:  checkpoint starting: time
+2026-03-02 02:54:44.168 +03 [12767] LOG:  checkpoint complete: wrote 3 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.391 s, sync=0.005 s, total=0.578 s; sync files=2, longest=0.004 s, average=0.003 s; distance=24 kB, estimate=3848 kB; lsn=0/1CACDF0, redo lsn=0/1CACD98
